@@ -2,7 +2,9 @@
 {-# LANGUAGE ScopedTypeVariables #-}
 {-
   Purely functional implementation of Dijkstra's algorithm
-  Based on the Episode #20 of the Haskell Unfolder
+
+  Based on the Episode #20 of the Haskell Unfolder series
+
   https://www.youtube.com/live/WHVMjMIJnB4?si=z9bMnnW2vcqEwDeX
 -}
 module Dijkstra where

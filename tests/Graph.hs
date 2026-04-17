@@ -67,7 +67,7 @@ neighbours gr v = map fst $ connected gr v
 connected :: TestGraph -> Vertex -> [(Vertex,Cost)]
 connected gr v
   = Map.foldlWithKey (\acc (_,y) c -> (y,c):acc) [] $
-    Map.filterWithKey (\(x,y) _ -> x==v) gr.edges
+    Map.filterWithKey (\(x,_) _ -> x==v) gr.edges
 
 cost :: TestGraph -> Vertex -> Vertex -> Cost
 cost gr x y
@@ -88,10 +88,10 @@ recoverPath info end = go end []
   
 -- check if a path is valid and if so get its cost
 checkPath :: TestGraph -> Path -> Maybe Cost
-checkPath gr []        = Nothing -- path can't be empty
-checkPath gr (v:vs)
-  | vertexInGraph v gr = go 0 v vs
-  | otherwise          = Nothing
+checkPath _  []        = Nothing -- path can't be empty
+checkPath gr (first:rest)
+  | vertexInGraph first gr = go 0 first rest
+  | otherwise              = Nothing
   where
     go :: Cost -> Vertex -> [Vertex] -> Maybe Cost
     go acc _ [] = Just acc
@@ -110,27 +110,27 @@ genTestGraph size = do
   n <- max 1 <$> choose (0, size)
                           -- number of vertices (at least 1)
   k <- choose (0, 10*n)   -- number of edges (can be 0)
-  let vertices = take n allVertices
+  let verts = take n allVertices
   let genEdge = do
-        a <- elements vertices
-        b <- elements vertices
+        a <- elements verts
+        b <- elements verts
         c <- arbitrary
         return ((a,b),c)
-  edges <- vectorOf k genEdge
-  return (MkTestGraph $ Map.fromList edges)
+  edgeList <- vectorOf k genEdge
+  return (MkTestGraph $ Map.fromList edgeList)
 
 
 -- generate a random path of given length starting from a vertex 
 genRandomPath :: TestGraph -> Vertex -> Int -> Gen (Path, Cost)
-genRandomPath gr v size = go v size
+genRandomPath gr vertex size = go vertex size
   where go :: Vertex -> Int -> Gen (Path, Cost)
         go v 0 = return ([v], 0)
-        go v n | n>0 = let cs = connected gr v
-                       in if null cs then
-                            return ([v],0)
-                          else do (v',c) <- elements cs
-                                  (vs, acc) <- go v' (n-1)
-                                  return (v:vs, acc+c)
+        go v n = let cs = connected gr v
+                 in if null cs then
+                      return ([v],0)
+                    else do (v',c) <- elements cs
+                            (vs, acc) <- go v' (n-1)
+                            return (v:vs, acc+c)
                                   
                        
 

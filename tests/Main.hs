@@ -2,8 +2,14 @@
 {-
   Property-based testing of a graph algorithm (Dijkstra search)
   without a reference implementation.
-  Based on Episode 21 of the Haskell Unfolder
+
+  Based on Episode 21 of the Haskell Unfolder series
   https://www.youtube.com/live/ZHB8UAi6cO0?si=DxRowMDFVRFSBFQ9
+
+  See also: "How to specify it! A guide to writing properties of pure
+  functions" by J. Hughes
+
+  https://research.chalmers.se/publication/517894/file/517894_Fulltext.pdf
 -}
 
 module Main where
